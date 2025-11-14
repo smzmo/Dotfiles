@@ -1,0 +1,128 @@
+{
+	"layer": "top",
+	"modules-left": ["backlight", "bluetooth", "wireplumber", "mpris"],
+	"modules-center": ["hyprland/workspaces"],
+	"modules-right": ["network", "cpu", "memory", "battery", "clock"],
+	
+  "wireplumber": {
+    "tooltip": false,
+    "scroll-step": 5,
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 {volume}%",
+    "on-click":"kitty -- alsamixer -V all",
+    "format-icons": {
+      "default": ["", "", ""]
+    }
+  },
+
+
+  "mpris": {
+    "player": "spotify",
+    "format": " {title} — {artist}",
+    "format-paused": "  {title} — {artist}",
+    "max-length": 60,
+    "on-click": "playerctl -p spotify play-pause || playerctl -a play-pause",
+    "on-scroll-up": "playerctl -p spotify position 5+ || playerctl -a position 5+",
+    "on-scroll-down": "playerctl -p spotify position 5- || playerctl -a position 5-"
+  },
+
+  "bluetooth": {
+    "format": " {status}",
+    "format-connected": " {num_connections}",
+    "format-disabled": "󰂲 off",
+    "tooltip": true,
+    "on-click": "blueman-manager"
+  },
+
+
+
+
+  "network": {
+    "tooltip": false,
+    "interval": 10,
+    "format-wifi": "  {essid}",
+    "format-ethernet": "󰈀  (cable)",
+    "format-linked": "󰈀 (no IP)",              
+    "format-disconnected": "  no network",       
+    "on-click":"kitty -- nmtui",
+	},
+
+
+	"backlight": {
+		"tooltip": false,
+		"format": " {}%",
+		"interval":1,
+        "on-scroll-up": "light -A 5",
+		"on-scroll-down": "light -U 5"
+	},
+
+
+  "battery": {
+      "states": {
+          "full": 100,
+          "good": 95,
+          "decent": 50,
+          "warning": 30,
+          "critical": 20
+      },
+      "format": "{icon}  {capacity}%",
+      "format-time": "{H} h {M} min",
+      "format-alt": "{icon} {time}",
+      "format-icons": ["", "", "", "", ""]
+  },
+
+
+  "clock": {
+      "format": "{:%H:%M %d-%m-%Y}"
+  },
+
+
+  "cpu": {
+      "interval": 15,
+      "format": "  {}%",
+      "max-length": 10,
+      "on-click":"kitty -- btop"
+  },
+
+
+  "memory": {
+      "interval": 30,
+      "format": "  {}%",
+      "max-length": 10
+  },
+
+
+  "custom/media": {
+      "interval": 30,
+      "format": "{icon} {}",
+      "return-type": "json",
+      "max-length": 20,
+      "format-icons": {
+          "spotify": " ",
+          "default": " "
+      },
+      "escape": true,
+      "exec": "$HOME/.config/system_scripts/mediaplayer.py 2> /dev/null",
+      "on-click": "playerctl play-pause"
+  },
+
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "77",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+    },
+    "active": "",
+    "sort-by-number": true
+  },
+}

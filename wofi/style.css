@@ -1,0 +1,137 @@
+/**********************
+ * Gruvbox (Dark) CSS *
+ **********************/
+
+/* ---- PALETA BASE ---- */
+/* Fondos */
+@define-color bg_hard     #1d2021;
+@define-color bg          #282828;  /* default */
+@define-color bg_soft     #32302f;
+
+/* Texto */
+@define-color fg          #ebdbb2;
+@define-color gray        #a89984;
+
+/* Colores (dark) */
+@define-color red         #cc241d;
+@define-color green       #98971a;
+@define-color yellow      #d79921;
+@define-color blue        #458588;
+@define-color purple      #b16286;
+@define-color aqua        #689d6a;
+@define-color orange      #d65d0e;
+
+/* Colores (bright) */
+@define-color red_light    #fb4934;
+@define-color green_light  #b8bb26;
+@define-color yellow_light #fabd2f;
+@define-color blue_light   #83a598;
+@define-color purple_light #d3869b;
+@define-color aqua_light   #8ec07c;
+@define-color orange_light #fe8019;
+
+/* Acento principal (cámbialo a tu gusto) */
+@define-color accent       @yellow_light;
+@define-color accent_alt   @aqua_light;
+
+/* ---- TIPOGRAFÍA ---- */
+* {
+  font-family: 'CaskaydiaCove Nerd Font', monospace;
+  font-size: 18px;
+}
+
+/* ---- VENTANA ---- */
+window {
+  margin: 0px;
+  padding: 10px;
+  border: 2px solid @accent;
+  border-radius: 8px;
+  background-color: @bg;
+}
+
+/* ---- CONTENEDORES ---- */
+#outer-box, #inner-box, #scroll {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  background-color: @bg;
+}
+
+/* ---- INPUT ---- */
+#input {
+  margin: 5px 20px;
+  padding: 10px;
+  border: 1px solid @gray;
+  border-radius: 6px;
+  color: @fg;
+  background-color: @bg_soft;
+}
+
+#input image {
+  border: none;
+  color: @accent;
+}
+
+/* elimina outlines rojos anteriores */
+#input * {
+  outline: none !important;
+}
+
+/* ---- TEXTO DE ENTRADAS ---- */
+#text {
+  margin: 5px;
+  border: none;
+  color: @fg;
+}
+
+/* ---- ENTRADAS ---- */
+#entry {
+  background-color: @bg;
+  color: @fg;
+  padding: 8px 10px;
+  margin: 2px 10px;
+  border-radius: 6px;
+  /* Indicador lateral discreto (transparent por defecto) */
+  border-left: 3px solid transparent;
+  /* Separador sutil inferior */
+  box-shadow: inset 0 -1px 0 0 rgba(168,153,132,0.15);
+}
+
+/* Iconos en cada entrada */
+#entry image {
+  padding-right: 8px;
+  color: @gray;
+}
+
+/* Flecha (submenús) */
+#entry arrow {
+  border: none;
+  color: @accent_alt;
+}
+
+/* ---- ENTRADA SELECCIONADA ---- */
+#entry:selected {
+  background-color: @bg_soft;             /* resalta con fondo suave */
+  border: 2px solid @accent;              /* contorno con acento */
+  border-left: 4px solid @accent;         /* “barra” de acento al lado */
+  box-shadow: none;
+}
+
+#entry:selected #text {
+  color: @fg;                             /* texto legible sobre bg_soft */
+  /* Si quieres acentuar el texto: cambia a @accent */
+  /* color: @accent; */
+}
+
+/* Arrastre de entradas (cuando aplique) */
+#entry:drop(active) {
+  background-color: @accent !important;
+  color: @bg_hard;
+}
+
+/* ---- OPCIONAL: HOVER (si tu wofi/gtk lo expone) ---- */
+/* #entry:hover {
+ *   background-color: mix(@bg_soft, @accent, 0.12);
+ * }
+ */
+
